@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#287A55">
+    <title>Student Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="logo">📚</div>
+
+            <h1>Student Planner</h1>
+            <p class="subtitle">Organize your time. Achieve your goals.</p>
+
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="primary-btn">
+                    LOG IN
+                </button>
+            </form>
+
+            <p class="register-link">
+                Don't have an account?
+                <button type="button" onclick="showRegister()">
+                    Register
+                </button>
+            </p>
+
+            <p class="login-note">
+                Student Time Management Application
+            </p>
+        </div>
+    </section>
+
+    <section id="registerPage" class="login-page hidden">
+        <div class="login-card">
+
+            <div class="logo">📝</div>
+
+            <h1>Create Account</h1>
+            <p class="subtitle">Join Student Planner today!</p>
+
+            <form id="registerForm">
+
+                <label for="registerName">Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="registerEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" class="primary-btn">
+                    CREATE ACCOUNT
+                </button>
+
+            </form>
+
+            <p class="register-link">
+                Already have an account?
+                <button type="button" onclick="showLogin()">
+                    Log In
+                </button>
+            </p>
+
+        </div>
+    </section>
+
+    <main id="appPage" class="app-container hidden">
+
+        <header class="app-header">
+
+            <div class="header-top">
+
+                <button
+                    id="backButton"
+                    class="back-btn"
+                    type="button"
+                    onclick="goBack()"
+                >
+                    ← Back
+                </button>
+
+                <button
+                    id="themeToggle"
+                    class="theme-btn"
+                    type="button"
+                    onclick="toggleDarkMode()"
+                    aria-label="Toggle dark mode"
+                >
+                    🌙
+                </button>
+
+            </div>
+
+            <div class="header-title">
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="pageSubtitle">Welcome to your student planner!</p>
+            </div>
+
+        </header>
+
+        <div class="app-content">
+
+            <section id="homeSection" class="page-section">
+
+                <div class="welcome-card">
+                    <h2>Hello, Student! 👋</h2>
+                    <p>Ready to organize your day?</p>
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <h3 id="remainingTasks">0</h3>
+                        <p>Remaining</p>
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+
+                    <div class="progress-header">
+                        <h3>My Progress</h3>
+                        <span id="progressPercent">0%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            id="progressFill"
+                            class="progress-fill"
+                        ></div>
+                    </div>
+
+                    <p id="progressText">
+                        0 out of 0 tasks completed.
+                    </p>
+
+                </div>
+
+                <div class="section-heading">
+                    <h3>Upcoming Tasks</h3>
+
+                    <button
+                        type="button"
+                        onclick="showPage('tasks')"
+                    >
+                        View All
+                    </button>
+                </div>
+
+                <div id="homeTaskList" class="task-list">
+                    <p class="empty-text">No tasks available.</p>
+                </div>
+
+            </section>
+
+            <section id="tasksSection" class="page-section hidden">
+
+                <div class="task-form-card">
+
+                    <h3> Add New Task</h3>
+
+                    <form id="taskForm">
+
+                        <label for="taskName">Task Name</label>
+                        <input
+                            type="text"
+                            id="taskName"
+                            placeholder="Enter task name"
+                            required
+                        >
+
+                        <label for="taskSubject">Subject</label>
+                        <input
+                            type="text"
+                            id="taskSubject"
+                            placeholder="Enter subject"
+                        >
+
+                        <label for="taskDate">Due Date</label>
+                        <input
+                            type="date"
+                            id="taskDate"
+                        >
+
+                        <label for="taskTime">Time</label>
+                        <input
+                            type="time"
+                            id="taskTime"
+                        >
+
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                        >
+                            + ADD TASK
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="task-list-header">
+                    <h3>My Tasks</h3>
+                    <span id="taskCount">0 Tasks</span>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <p class="empty-text">
+                        No tasks yet. Add your first task!
+                    </p>
+                </div>
+
+            </section>
+
+            <section id="profileSection" class="page-section hidden">
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar">
+                        
+                    </div>
+
+                    <h2>Student User</h2>
+
+                    <p id="profileEmail">
+                        student@gmail.com
+                    </p>
+
+                </div>
+
+                <div class="profile-details">
+
+                    <h3>Account Information</h3>
+
+                    <div class="profile-item">
+                        <span>Full Name</span>
+                        <strong id="profileName">Student User</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Email Address</span>
+                        <strong id="accountEmail">student@gmail.com</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Total Tasks</span>
+                        <strong id="profileTotal">0</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Completed Tasks</span>
+                        <strong id="profileCompleted">0</strong>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="logout-btn"
+                    onclick="logout()"
+                >
+                     LOG OUT
+                </button>
+
+            </section>
+
+        </div>
+
+        <nav class="bottom-nav">
+
+            <button
+                type="button"
+                class="nav-item active"
+                onclick="showPage('home')"
+            >
+                <span>🏠</span>
+                <small>Home</small>
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                onclick="showPage('tasks')"
+            >
+                <span>📝</span>
+                <small>Tasks</small>
+            </button>
+
+            <button
+                type="button"
+                class="nav-item"
+                onclick="showPage('profile')"
+            >
+                <span>👤</span>
+                <small>Profile</small>
+            </button>
+
+        </nav>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.getElementById("taskForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            addTask();
+        });
+    </script>
+
+</body>
+</html>
